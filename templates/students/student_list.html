@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Students | Edumonitor
+{% endblock %}
+
+{% block page_title %}
+Students
+{% endblock %}
+
+{% block content %}
+
+<div class="space-y-8">
+
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row
+                sm:items-center sm:justify-between gap-4">
+
+        <div>
+            <h1 class="text-2xl font-bold text-slate-900">
+                Students
+            </h1>
+
+            <p class="text-slate-500 mt-1">
+                Manage and view all registered students.
+            </p>
+        </div>
+
+
+        <!-- Actions -->
+        <div class="flex flex-col sm:flex-row gap-3">
+
+            <!-- Add Student -->
+            <a
+                href="{% url 'student_create' %}"
+                class="inline-flex items-center justify-center gap-2
+                       bg-green-700
+                       hover:bg-green-800
+                       text-white
+                       px-5 py-3
+                       rounded-xl
+                       text-sm font-semibold
+                       transition duration-200
+                       shadow-sm hover:shadow-md"
+            >
+
+                <img
+                    src="{% static 'icons/plus.svg' %}"
+                    alt=""
+                    class="w-5 h-5"
+                >
+
+                Add Student
+
+            </a>
+
+
+            <!-- Import Students -->
+            <a
+                href="{% url 'student_import' %}"
+                class="inline-flex items-center justify-center gap-2
+                       bg-white
+                       border border-slate-200
+                       hover:border-green-300
+                       hover:bg-green-50
+                       text-slate-700
+                       px-5 py-3
+                       rounded-xl
+                       text-sm font-semibold
+                       transition duration-200
+                       shadow-sm"
+            >
+
+                <img
+                    src="{% static 'icons/students.svg' %}"
+                    alt=""
+                    class="w-5 h-5"
+                >
+
+                Import Students
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="px-6 py-4 border-b border-slate-200">
+    <input
+        type="search"
+        id="admin-student-search"
+        data-search-url="{% url 'admin_student_search' %}"
+        value="{{ query|default:'' }}"
+        placeholder="Search by student name or index number..."
+        autocomplete="off"
+        class="w-full rounded-xl border border-slate-300
+               bg-white px-4 py-3 text-sm text-slate-900
+               placeholder-slate-400 outline-none
+               focus:border-green-500 focus:ring-2
+               focus:ring-green-500/20">
+    </div>
+
+<!-- Only this section changes during searching -->
+<div id="admin-student-table">
+    {% include 'students/partials/student_table.html' %}
+</div>
+
+
+    
+   
+
+</div>
+
+{% endblock %}

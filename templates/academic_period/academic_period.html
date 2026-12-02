@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="max-w-5xl mx-auto">
+
+    <!-- Page Header -->
+    <div class="mb-8">
+
+        <h1 class="text-3xl font-bold text-slate-900">
+            Academic Period
+        </h1>
+
+        <p class="text-slate-500 mt-2">
+            Manage the current semester and view academic period history.
+        </p>
+
+    </div>
+
+
+    <!-- Current Period -->
+    <div class="bg-green-900 rounded-2xl p-8 text-white mb-8">
+
+        <p class="text-sm text-green-200 font-medium mb-2">
+            Current Academic Period
+        </p>
+
+        <h2 class="text-3xl font-bold">
+            {{ current_period.academic_year }}
+        </h2>
+
+        <p class="text-green-100 mt-2">
+            Semester {{ current_period.semester }}
+        </p>
+
+        <div class="mt-6">
+
+            <a
+                href="{% url 'advance_semester' %}"
+                class="inline-flex items-center px-5 py-3
+                       bg-white text-green-900 rounded-xl
+                       font-semibold hover:bg-green-50
+                       transition"
+            >
+                Advance Semester
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Academic Period History -->
+    <div class="bg-white border border-slate-200 rounded-2xl shadow-sm">
+
+        <div class="p-6 border-b border-slate-200">
+
+            <h2 class="text-xl font-bold text-slate-900">
+                Academic Period History
+            </h2>
+
+            <p class="text-sm text-slate-500 mt-1">
+                Previous and current academic periods.
+            </p>
+
+        </div>
+
+
+        <div class="divide-y divide-slate-100">
+
+            {% for period in periods %}
+
+                <div class="p-6 flex items-center justify-between">
+
+                    <div>
+
+                        <p class="font-semibold text-slate-900">
+                            {{ period.academic_year }}
+                        </p>
+
+                        <p class="text-sm text-slate-500 mt-1">
+                            Semester {{ period.semester }}
+                        </p>
+
+                    </div>
+
+
+                    {% if period.is_current %}
+
+                        <span class="px-3 py-1 rounded-full
+                                     bg-green-100 text-green-700
+                                     text-sm font-semibold">
+                            Current
+                        </span>
+
+                    {% else %}
+
+                        <span class="px-3 py-1 rounded-full
+                                     bg-slate-100 text-slate-500
+                                     text-sm font-medium">
+                            Completed
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+            {% empty %}
+
+                <div class="p-8 text-center text-slate-500">
+                    No academic periods found.
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

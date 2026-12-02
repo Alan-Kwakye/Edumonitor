@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ course.course_code }}{% endblock %}
+
+{% block page_title %}{{ course.course_code }}{% endblock %}
+
+{% block content %}
+
+<div class="space-y-8">
+
+    <!-- Course Header -->
+<div>
+
+    <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-5">
+
+        <!-- Course Details -->
+        <div class="flex items-start gap-4">
+
+            <div
+                class="w-12 h-12
+                       rounded-xl
+                       bg-green-100
+                       flex items-center justify-center
+                       shrink-0"
+            >
+                <img
+                    src="{% static 'icons/courses.svg' %}"
+                    alt=""
+                    class="w-6 h-6"
+                >
+            </div>
+
+            <div>
+
+                <p class="text-sm font-semibold text-green-700">
+                    {{ course.course_code }}
+                </p>
+
+                <h1 class="text-3xl font-bold text-slate-900 mt-1">
+                    {{ course.name }}
+                </h1>
+
+            </div>
+
+        </div>
+
+
+        <!-- Import Results Button -->
+        <a
+            href="{% url 'import_results' course.id %}"
+            class="inline-flex items-center justify-center gap-2
+                   px-4 py-2.5
+                   bg-green-700 text-white
+                   rounded-xl
+                   font-semibold
+                   hover:bg-green-800
+                   transition
+                   shrink-0"
+        >
+            <img
+                src="{% static 'icons/import.svg' %}"
+                alt=""
+                class="w-5 h-5"
+            >
+
+            Import Results
+        </a>
+
+    </div>
+
+
+    <!-- Course Information -->
+    <div class="flex flex-wrap gap-2 mt-5">
+
+        <span
+            class="bg-green-100
+                   text-green-700
+                   px-3 py-1
+                   rounded-full
+                   text-xs
+                   font-semibold"
+        >
+            Level {{ course.level }}
+        </span>
+
+
+        <span
+            class="bg-slate-100
+                   text-slate-600
+                   px-3 py-1
+                   rounded-full
+                   text-xs
+                   font-semibold"
+        >
+            Semester {{ course.semester }}
+        </span>
+
+
+        <span
+            class="bg-slate-100
+                   text-slate-600
+                   px-3 py-1
+                   rounded-full
+                   text-xs
+                   font-semibold"
+        >
+            {{ course.credit_hours }}
+            Credit
+            {% if course.credit_hours != 1 %}
+                Hours
+            {% else %}
+                Hour
+            {% endif %}
+        </span>
+
+    </div>
+
+</div>
+
+        
+<form method="GET" class="mb-6">
+    <div class="flex flex-col sm:flex-row gap-3">
+        <input
+            type="search"
+            id="student-search"
+            name="q"
+            data-search-url="{% url 'search_course_students' course.id %}"
+            value="{{ query }}"
+            placeholder="Search by student name or index number..."
+            class="flex-1 rounded-xl border border-slate-300
+                   bg-white px-4 py-3 text-sm text-slate-900
+                   placeholder-slate-400 outline-none
+                   focus:border-green-500 focus:ring-2
+                   focus:ring-green-500/20">
+    </div>
+</form>
+    <div id="student-table-container">
+        {% include 'lecturers/partials/student_table.html' %}
+    <div>
+
+
+
+    
+
+</div>
+
+{% endblock %}

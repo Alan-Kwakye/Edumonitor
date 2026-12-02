@@ -1,0 +1,311 @@
+{% extends 'base.html' %}
+
+{%load static%}
+
+{% block title %}Dashboard | Edumonitor{% endblock %}
+
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="space-y-8">
+
+
+<!-- Welcome -->
+<div>
+    <h1 class="text-2xl font-bold text-slate-900">
+        Welcome back, Admin
+    </h1>
+
+    <p class="text-slate-500 mt-1">
+        Here's an overview of your academic system.
+    </p>
+</div>
+
+
+<!-- Statistics -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+    <!-- Students -->
+    <div
+        class="bg-white border border-slate-200
+               rounded-2xl p-6
+               shadow-sm hover:shadow-md
+               transition"
+    >
+
+        <div class="flex items-center justify-between">
+
+            <div>
+                <p class="text-sm font-medium text-slate-500">
+                    Total Students
+                </p>
+
+                <p class="text-3xl font-bold text-slate-900 mt-2">
+                    {{ student_count }}
+                </p>
+            </div>
+
+            <div
+                class="w-12 h-12 rounded-xl
+                    bg-green-100
+                    flex items-center justify-center">
+                <img src="{% static 'icons/students.svg' %}" alt="Students" class="w-6 h-6">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Courses -->
+    <div
+        class="bg-white border border-slate-200
+               rounded-2xl p-6
+               shadow-sm hover:shadow-md
+               transition"
+    >
+
+        <div class="flex items-center justify-between">
+
+            <div>
+                <p class="text-sm font-medium text-slate-500">
+                    Total Courses
+                </p>
+
+                <p class="text-3xl font-bold text-slate-900 mt-2">
+                    {{ course_count }}
+                </p>
+            </div>
+
+            <div
+                class="w-12 h-12 rounded-xl
+                    bg-green-100
+                    flex items-center justify-center">
+                <img src="{% static 'icons/courses.svg' %}" alt="Courses" class="w-6 h-6">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Lecturers -->
+    <div
+        class="bg-white border border-slate-200
+               rounded-2xl p-6
+               shadow-sm hover:shadow-md
+               transition">
+
+        <div class="flex items-center justify-between">
+
+            <div>
+                <p class="text-sm font-medium text-slate-500">
+                    Total Lecturers
+                </p>
+
+                <p class="text-3xl font-bold text-slate-900 mt-2">
+                    {{ lecturer_count }}
+                </p>
+            </div>
+
+           <div
+                class="w-12 h-12 rounded-xl
+                    bg-green-100
+                    flex items-center justify-center">
+                <img src="{% static 'icons/lecturers.svg' %}" alt="Lecturers" class="w-6 h-6">
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Academic Period -->
+<div
+    class="bg-white border border-slate-200
+           rounded-2xl p-6
+           shadow-sm"
+>
+
+    <div class="flex flex-col sm:flex-row
+                sm:items-center sm:justify-between gap-4">
+
+        <div>
+
+            <p class="text-sm font-semibold text-green-700 uppercase tracking-wide">
+                Academic Period
+            </p>
+
+            <h3 class="text-xl font-bold text-slate-900 mt-1">
+                Current Academic Period
+            </h3>
+
+            {% if period %}
+
+                <p class="text-slate-500 mt-2">
+                    {{ period.academic_year }}
+                    <span class="mx-1">•</span>
+                    Semester {{ period.semester }}
+                </p>
+
+            {% else %}
+
+                <p class="text-slate-500 mt-2">
+                    No academic period has been configured.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+        {% if period %}
+
+            <div
+                class="inline-flex items-center
+                       bg-green-100
+                       text-green-700
+                       px-4 py-2
+                       rounded-full
+                       text-sm font-semibold"
+            >
+                ● Active
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<!-- Quick Actions -->
+<div>
+
+    <div class="mb-4">
+
+        <h3 class="text-xl font-bold text-slate-900">
+            Quick Actions
+        </h3>
+
+        <p class="text-slate-500 text-sm mt-1">
+            Quickly add and manage system records.
+        </p>
+
+    </div>
+
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+        <!-- Add Student -->
+        <a
+            href="{% url 'student_create' %}"
+            class="group bg-green-700
+                   hover:bg-green-800
+                   text-white
+                   rounded-xl p-5
+                   transition duration-200
+                   shadow-sm hover:shadow-md">
+
+            <div class="flex items-center justify-between">
+
+                <div>
+
+                    <p class="font-semibold">
+                        Add Student
+                    </p>
+
+                    <p class="text-green-100 text-sm mt-1">
+                        Create a new student account
+                    </p>
+
+                </div>
+
+                <div class="w-10 h-10 rounded-lg
+                                   bg-green-600
+                                   flex items-center justify-center">
+
+                    <img src="{% static 'icons/arrow_right_white.svg' %}" alt="" class="w-5 h-5 group-hover:translate-x-1 transition">
+                </div>    
+
+            </div>
+
+        </a>
+
+
+        <!-- Add Course -->
+        <a
+            href="{% url 'course_create' %}"
+            class="group bg-white
+                   border border-slate-200
+                   hover:border-green-300
+                   hover:bg-green-50
+                   rounded-xl p-5
+                   transition duration-200
+                   shadow-sm hover:shadow-md"
+        >
+
+            <div class="flex items-center justify-between">
+
+                <div>
+
+                    <p class="font-semibold text-slate-900">
+                        Add Course
+                    </p>
+
+                    <p class="text-slate-500 text-sm mt-1">
+                        Create a new course
+                    </p>
+
+                </div>
+
+                <img src="{% static 'icons/arrow_right.svg' %}" alt="" class="w-5 h-5 group-hover:translate-x-1 transition">
+
+            </div>
+
+        </a>
+
+
+        <!-- Add Lecturer -->
+        <a
+            href="{% url 'lecturer_create' %}"
+            class="group bg-white
+                   border border-slate-200
+                   hover:border-green-300
+                   hover:bg-green-50
+                   rounded-xl p-5
+                   transition duration-200
+                   shadow-sm hover:shadow-md"
+        >
+
+            <div class="flex items-center justify-between">
+
+                <div>
+
+                    <p class="font-semibold text-slate-900">
+                        Add Lecturer
+                    </p>
+
+                    <p class="text-slate-500 text-sm mt-1">
+                        Create a lecturer account
+                    </p>
+
+                </div>
+
+                <img src="{% static 'icons/arrow_right.svg' %}" alt="" class="w-5 h-5 group-hover:translate-x-1 transition">
+
+            </div>
+
+        </a>
+
+    </div>
+
+</div>
+
+
+</div>
+
+{% endblock %}

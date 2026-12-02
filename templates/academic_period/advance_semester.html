@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="max-w-2xl mx-auto">
+
+    <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-8">
+
+        <h1 class="text-2xl font-bold text-slate-900 mb-3">
+            Advance Academic Semester
+        </h1>
+
+        <p class="text-slate-600 mb-6">
+            You are about to advance the current academic period.
+        </p>
+
+        <div class="bg-slate-50 rounded-xl p-5 mb-6">
+
+            <p class="text-sm text-slate-500 mb-1">
+                Current Period
+            </p>
+
+            <p class="text-lg font-semibold text-slate-900">
+                {{ period.academic_year }} — Semester {{ period.semester }}
+            </p>
+
+        </div>
+
+        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-4 mb-6">
+
+            <p class="text-sm text-yellow-800">
+                Advancing the semester will change the current academic
+                period and update student course registrations.
+            </p>
+
+        </div>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="flex gap-3">
+
+                <a
+                    href="{% url 'academic_period' %}"
+                    class="px-5 py-3 rounded-xl border border-slate-300
+                           text-slate-700 font-semibold
+                           hover:bg-slate-50 transition"
+                >
+                    Cancel
+                </a>
+
+                <button
+                    type="submit"
+                    class="px-5 py-3 rounded-xl bg-green-700
+                           text-white font-semibold
+                           hover:bg-green-800
+                           transition"
+                >
+                    Advance Semester
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

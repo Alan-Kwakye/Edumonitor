@@ -1,0 +1,463 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Import Results | Edumonitor{% endblock %}
+{% block page_title %}Import Results{% endblock %}
+
+{% block content %}
+
+<div class="max-w-3xl mx-auto">
+
+    <!-- Header -->
+    <div class="mb-8">
+
+        <div class="flex items-center gap-4">
+
+            <div
+                class="w-12 h-12
+                       rounded-2xl
+                       bg-green-100
+                       flex items-center
+                       justify-center
+                       shrink-0
+                       border border-green-200"
+            >
+                <img
+                    src="{% static 'icons/result.svg' %}"
+                    alt=""
+                    class="w-6 h-6"
+                >
+            </div>
+
+            <div>
+                <h1 class="text-2xl font-bold text-slate-900">
+                    Import Results
+                </h1>
+
+                <p class="text-slate-500 mt-1">
+                    Upload a CSV or Excel file to import student results.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Course Information -->
+    <div
+        class="mb-6
+               bg-green-50
+               border border-green-200
+               rounded-2xl
+               p-5"
+    >
+
+        <div class="flex items-start gap-4">
+
+            <div
+                class="w-10 h-10
+                       rounded-xl
+                       bg-white
+                       border border-green-200
+                       flex items-center
+                       justify-center
+                       shrink-0"
+            >
+                <img
+                    src="{% static 'icons/courses.svg' %}"
+                    alt=""
+                    class="w-5 h-5"
+                >
+            </div>
+
+            <div>
+
+                <p class="text-sm text-green-700 font-semibold">
+                    Importing results for
+                </p>
+
+                <h2 class="text-lg font-bold text-slate-900 mt-1">
+                    {{ course.course_code }} - {{ course.name }}
+                </h2>
+
+                <p class="text-sm text-slate-600 mt-1">
+                    Only students registered for this course will be
+                    considered during the import.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Success Message -->
+    {% if created_count > 0 or updated_count > 0 %}
+
+        <div
+            class="mb-6
+                   bg-green-50
+                   border border-green-200
+                   rounded-2xl
+                   p-5"
+        >
+
+            <div class="flex items-start gap-4">
+
+                <div
+                    class="w-10 h-10
+                           rounded-xl
+                           bg-green-100
+                           border border-green-200
+                           flex items-center
+                           justify-center
+                           shrink-0"
+                >
+                    <img
+                        src="{% static 'icons/check.svg' %}"
+                        alt=""
+                        class="w-5 h-5"
+                    >
+                </div>
+
+                <div>
+
+                    <h2 class="text-green-800 font-semibold">
+                        Import completed
+                    </h2>
+
+                    <div class="text-green-700 text-sm mt-1 space-y-1">
+
+                        {% if created_count > 0 %}
+                            <p>
+                                {{ created_count }}
+                                new result{{ created_count|pluralize }}
+                                imported.
+                            </p>
+                        {% endif %}
+
+                        {% if updated_count > 0 %}
+                            <p>
+                                {{ updated_count }}
+                                existing result{{ updated_count|pluralize }}
+                                updated.
+                            </p>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Error Messages -->
+    {% if failed_rows %}
+
+        <div
+            class="mb-6
+                   bg-red-50
+                   border border-red-200
+                   rounded-2xl
+                   p-5"
+        >
+
+            <div class="flex items-start gap-4">
+
+                <div
+                    class="w-10 h-10
+                           rounded-xl
+                           bg-red-100
+                           border border-red-200
+                           flex items-center
+                           justify-center
+                           shrink-0"
+                >
+                    <img
+                        src="{% static 'icons/exclamation.svg' %}"
+                        alt=""
+                        class="w-5 h-5"
+                    >
+                </div>
+
+                <div class="min-w-0">
+
+                    <h2 class="text-red-800 font-semibold">
+                        Rows That Could Not Be Imported
+                    </h2>
+
+                    <div
+                        class="mt-3
+                               space-y-3
+                               text-sm
+                               text-red-700"
+                    >
+
+                        {% for item in failed_rows %}
+
+                            <div>
+
+                                <p class="font-semibold">
+                                    Row {{ item.row }}
+                                </p>
+
+                                <ul
+                                    class="list-disc
+                                           ml-5
+                                           mt-1
+                                           space-y-1"
+                                >
+
+                                    {% for error in item.errors %}
+                                        <li>
+                                            {{ error }}
+                                        </li>
+                                    {% endfor %}
+
+                                </ul>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Import Form -->
+    <div
+        class="bg-white
+               border border-slate-200
+               rounded-2xl
+               shadow-sm
+               overflow-hidden"
+    >
+
+        <!-- Card Header -->
+        <div
+            class="px-6 py-5
+                   border-b border-slate-200
+                   bg-slate-50"
+        >
+
+            <h2 class="text-lg font-semibold text-slate-900">
+                Upload Result File
+            </h2>
+
+            <p class="text-sm text-slate-500 mt-1">
+                Upload the result file for
+                <span class="font-medium text-slate-700">
+                    {{ course.course_code }}
+                </span>.
+            </p>
+
+        </div>
+
+
+        <!-- Form -->
+        <div class="p-6 sm:p-8">
+
+            <form
+                method="POST"
+                enctype="multipart/form-data"
+            >
+
+                {% csrf_token %}
+
+
+                <!-- File -->
+                <div class="mb-6">
+
+                    <label
+                        for="result_file"
+                        class="block
+                               text-sm
+                               font-semibold
+                               text-slate-700
+                               mb-2"
+                    >
+                        Result File
+                    </label>
+
+                <input
+                            type="file"
+                            name="result_file"
+                            id="result_file"
+                            accept=".csv,.xlsx"
+                            required
+                            class=" block w-full 
+                                    text-sm text-slate-600 
+                                    file:mr-4 
+                                    file:py-2.5 
+                                    file:px-4
+                                    file:rounded-lg
+                                    file:border-0
+                                    file:bg-green-100
+                                    file:text-green-700
+                                    file:font-semibold 
+                                    hover:file:bg-green-200 
+                                    transition"
+                        />
+
+                    <p class="text-sm text-slate-500 mt-2">
+                        Accepted formats: CSV and Excel (.xlsx).
+                    </p>
+
+                </div>
+
+
+                <!-- Actions -->
+                <div
+                    class="flex flex-col
+                           sm:flex-row
+                           items-stretch
+                           sm:items-center
+                           gap-3
+                           pt-6
+                           border-t border-slate-200"
+                >
+
+                    <button
+                        type="submit"
+                        class="inline-flex
+                               items-center
+                               justify-center
+                               gap-2
+                               bg-green-700
+                               hover:bg-green-800
+                               text-white
+                               px-6 py-3
+                               rounded-xl
+                               text-sm
+                               font-semibold
+                               transition-all
+                               duration-200
+                               active:scale-[0.98]"
+                    >
+
+                        <img
+                            src="{% static 'icons/import.svg' %}"
+                            alt=""
+                            class="w-4 h-4"
+                        >
+
+                        Import Results
+
+                    </button>
+
+
+                    <a
+                        href="{% url 'lecturer_course' course.id %}"
+                        class="inline-flex
+                               items-center
+                               justify-center
+                               bg-white
+                               border border-slate-300
+                               hover:bg-slate-50
+                               hover:border-slate-400
+                               text-slate-700
+                               px-6 py-3
+                               rounded-xl
+                               text-sm
+                               font-semibold
+                               transition-all
+                               duration-200
+                               active:scale-[0.98]"
+                    >
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Result File Information -->
+    <div
+        class="mt-6
+               bg-slate-50
+               border border-slate-200
+               rounded-2xl
+               p-5"
+    >
+
+        <div class="flex items-start gap-4">
+
+            <div
+                class="w-10 h-10
+                       rounded-xl
+                       bg-white
+                       border border-slate-200
+                       flex items-center
+                       justify-center
+                       shrink-0"
+            >
+                <img
+                    src="{% static 'icons/courses.svg' %}"
+                    alt=""
+                    class="w-5 h-5"
+                >
+            </div>
+
+            <div>
+
+                <h3 class="text-sm font-semibold text-slate-900">
+                    Result file format
+                </h3>
+
+                <p class="text-sm text-slate-600 mt-1">
+                    The file should contain
+                    <strong>Student Name</strong>,
+                    <strong>Index Number</strong>,
+                    <strong>Assignment</strong>,
+                    <strong>Attendance</strong>,
+                    <strong>Quiz (Quiz 1 and Quiz 2 if present)</strong>
+                   
+                </p>
+
+                <p class="text-sm text-slate-600 mt-2">
+                    <strong>Group Work</strong> is optional.
+                    The columns can appear in any order.
+                </p>
+
+                <p class="text-sm text-slate-600 mt-2">
+                    The system calculates the final assessment total
+                    automatically. You do not need to include an
+                    <strong>Assess 40%</strong> or
+                    <strong>Total</strong> column.
+                </p>
+
+                <p class="text-sm text-slate-600 mt-2">
+                    Only students registered for
+                    <strong>{{ course.course_code }}</strong>
+                    will be matched.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+

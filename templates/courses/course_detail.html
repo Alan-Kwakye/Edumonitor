@@ -1,0 +1,294 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+{{ details.name }} | Edumonitor
+{% endblock %}
+
+{% block page_title %}
+Course Details
+{% endblock %}
+
+{% block content %}
+
+<div class="max-w-4xl mx-auto space-y-6">
+
+    <!-- Course Header -->
+    <div
+        class="bg-green-800
+               rounded-2xl
+               p-6 md:p-8
+               text-white
+               shadow-sm">
+
+        <div
+            class="flex flex-col
+                   md:flex-row
+                   md:items-center
+                   md:justify-between
+                   gap-6">
+
+            <!-- Course Information -->
+            <div class="flex items-center gap-4">
+
+                <div
+                    class="w-14 h-14
+                           rounded-xl
+                           bg-green-700
+                           flex items-center
+                           justify-center
+                           shrink-0"
+                >
+                    <img
+                        src="{% static 'icons/courses_white.svg' %}"
+                        alt=""
+                        class="w-7 h-7"
+                    >
+                </div>
+
+                <div>
+
+                    <p
+                        class="text-green-200
+                               text-sm
+                               font-semibold"
+                    >
+                        {{ details.course_code }}
+                    </p>
+
+                    <h1
+                        class="text-2xl
+                               md:text-3xl
+                               font-bold
+                               mt-1"
+                    >
+                        {{ details.name }}
+                    </h1>
+
+                </div>
+
+            </div>
+
+
+            <!-- Actions -->
+            <div class="flex flex-wrap gap-3">
+
+                <a
+                    href="{% url 'course_update' details.id %}"
+                    class="inline-flex
+                           items-center
+                           gap-2
+                           bg-white
+                           text-green-800
+                           hover:bg-green-50
+                           px-4 py-2.5
+                           rounded-xl
+                           text-sm
+                           font-semibold
+                           transition"
+                >
+
+                    <img
+                        src="{% static 'icons/update.svg' %}"
+                        alt=""
+                        class="w-4 h-4"
+                    >
+
+                    Update
+
+                </a>
+
+
+                <a
+                    href="{% url 'course_delete' details.id %}"
+                    class="inline-flex
+                           items-center
+                           gap-2
+                           bg-red-600
+                           hover:bg-red-700
+                           text-white
+                           px-4 py-2.5
+                           rounded-xl
+                           text-sm
+                           font-semibold
+                           transition"
+                >
+
+                    <img
+                        src="{% static 'icons/delete.svg' %}"
+                        alt=""
+                        class="w-4 h-4"
+                    >
+
+                    Delete
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Course Information -->
+    <div
+        class="bg-white
+               border border-slate-200
+               rounded-2xl
+               shadow-sm
+               p-6 md:p-8"
+    >
+
+        <div class="flex items-center gap-3 mb-6">
+
+            <div
+                class="w-10 h-10
+                       rounded-lg
+                       bg-green-100
+                       flex items-center
+                       justify-center"
+            >
+                <img
+                    src="{% static 'icons/courses.svg' %}"
+                    alt=""
+                    class="w-5 h-5"
+                >
+            </div>
+
+            <div>
+
+                <h2 class="text-lg font-semibold text-slate-900">
+                    Course Information
+                </h2>
+
+                <p class="text-sm text-slate-500">
+                    Details about this course.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+            <!-- Course Code -->
+            <div
+                class="bg-slate-50
+                       border border-slate-200
+                       rounded-xl
+                       p-4"
+            >
+                <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">
+                    Course Code
+                </p>
+
+                <p class="mt-1 text-base font-semibold text-slate-900">
+                    {{ details.course_code }}
+                </p>
+            </div>
+
+
+            <!-- Course Name -->
+            <div
+                class="bg-slate-50
+                       border border-slate-200
+                       rounded-xl
+                       p-4"
+            >
+                <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">
+                    Course Name
+                </p>
+
+                <p class="mt-1 text-base font-semibold text-slate-900">
+                    {{ details.name }}
+                </p>
+            </div>
+
+
+            <!-- Level -->
+            <div
+                class="bg-slate-50
+                       border border-slate-200
+                       rounded-xl
+                       p-4"
+            >
+                <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">
+                    Level
+                </p>
+
+                <p class="mt-1 text-base font-semibold text-slate-900">
+                    {{ details.level }}
+                </p>
+            </div>
+
+
+            <!-- Semester -->
+            <div
+                class="bg-slate-50
+                       border border-slate-200
+                       rounded-xl
+                       p-4"
+            >
+                <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">
+                    Semester
+                </p>
+
+                <p class="mt-1 text-base font-semibold text-slate-900">
+                    Semester {{ details.semester }}
+                </p>
+            </div>
+
+
+            <!-- Credit Hours -->
+            <div
+                class="bg-slate-50
+                       border border-slate-200
+                       rounded-xl
+                       p-4"
+            >
+                <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">
+                    Credit Hours
+                </p>
+
+                <p class="mt-1 text-base font-semibold text-slate-900">
+                    {{ details.credit_hours }}
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Back -->
+    <div>
+
+        <a
+            href="{% url 'courses' %}"
+            class="inline-flex
+                   items-center
+                   gap-2
+                   text-sm
+                   font-medium
+                   text-slate-600
+                   hover:text-green-700
+                   transition"
+        >
+
+            <img
+                src="{% static 'icons/arrow_left.svg' %}"
+                alt=""
+                class="w-4 h-4"
+            >
+
+            Back to Courses
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

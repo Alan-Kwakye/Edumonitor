@@ -1,0 +1,428 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Student Dashboard | Edumonitor{% endblock %}
+{% block page_title %}Student Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="space-y-8">
+
+    <!-- Welcome -->
+    <div>
+        <p class="text-sm font-semibold text-green-700">
+            Student Dashboard
+        </p>
+
+        <h1 class="text-3xl font-bold text-slate-900 mt-1">
+            Welcome, {{ student.name }}
+        </h1>
+
+        <p class="text-slate-500 mt-2">
+            Here's an overview of your academic information and current courses.
+        </p>
+    </div>
+
+
+    
+
+    <!-- Academic Summary -->
+    <div>
+
+        <div class="mb-5">
+
+            <h2 class="text-xl font-semibold text-slate-900">
+                Academic Summary
+            </h2>
+
+            <p class="text-sm text-slate-500 mt-1">
+                Your current academic performance at a glance.
+            </p>
+
+        </div>
+
+
+        <div
+            class="grid grid-cols-1
+                   sm:grid-cols-2
+                   lg:grid-cols-4
+                   gap-5"
+        >
+
+            <!-- Registered Courses -->
+            <div
+                class="bg-white
+                       border border-slate-200
+                       rounded-2xl
+                       p-6
+                       shadow-sm
+                       hover:border-green-300
+                       transition"
+            >
+
+                <div class="flex items-center justify-between">
+
+                    <div
+                        class="w-11 h-11
+                               rounded-xl
+                               bg-green-100
+                               flex items-center
+                               justify-center"
+                    >
+                        <img
+                            src="{% static 'icons/courses.svg' %}"
+                            alt=""
+                            class="w-6 h-6"
+                        >
+                    </div>
+
+                </div>
+
+                <p class="text-sm text-slate-500 mt-5">
+                    Registered Courses
+                </p>
+
+                <p class="text-3xl font-bold text-slate-900 mt-1">
+                    {{ registered_courses }}
+                </p>
+
+            </div>
+
+
+            <!-- Results Available -->
+            <div
+                class="bg-white
+                       border border-slate-200
+                       rounded-2xl
+                       p-6
+                       shadow-sm
+                       hover:border-green-300
+                       transition"
+            >
+
+                <div
+                    class="w-11 h-11
+                           rounded-xl
+                           bg-green-100
+                           flex items-center
+                           justify-center"
+                >
+                    <img
+                        src="{% static 'icons/result.svg' %}"
+                        alt=""
+                        class="w-6 h-6"
+                    >
+                </div>
+
+                <p class="text-sm text-slate-500 mt-5">
+                    Results Available
+                </p>
+
+                <p class="text-3xl font-bold text-slate-900 mt-1">
+                    {{ results_available }}
+                </p>
+
+            </div>
+
+
+            <!-- Average Score -->
+            <div
+                class="bg-white
+                       border border-slate-200
+                       rounded-2xl
+                       p-6
+                       shadow-sm
+                       hover:border-green-300
+                       transition"
+            >
+
+                <div
+                    class="w-11 h-11
+                           rounded-xl
+                           bg-green-100
+                           flex items-center
+                           justify-center"
+                >
+                    <img
+                        src="{% static 'icons/average.svg' %}"
+                        alt=""
+                        class="w-6 h-6"
+                    >
+                </div>
+
+                <p class="text-sm text-slate-500 mt-5">
+                    Average Score
+                </p>
+
+                {% if average_score != None %}
+
+                    <p class="text-3xl font-bold text-slate-900 mt-1">
+                        {{ average_score|floatformat:1 }}
+                        <span class="text-base font-medium text-slate-500">
+                            /40
+                        </span>
+                    </p>
+
+                {% else %}
+
+                    <p class="text-3xl font-bold text-slate-400 mt-1">
+                        N/A
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- Highest / Lowest -->
+            <div
+                class="bg-white
+                       border border-slate-200
+                       rounded-2xl
+                       p-6
+                       shadow-sm
+                       hover:border-green-300
+                       transition"
+            >
+
+                <div
+                    class="w-11 h-11
+                           rounded-xl
+                           bg-green-100
+                           flex items-center
+                           justify-center"
+                >
+                    <img
+                        src="{% static 'icons/high_low.svg' %}"
+                        alt=""
+                        class="w-6 h-6"
+                    >
+                </div>
+
+                <p class="text-sm text-slate-500 mt-5">
+                    Highest / Lowest
+                </p>
+
+                {% if highest_score != None %}
+
+                    <p class="text-3xl font-bold text-slate-900 mt-1">
+                        {{ highest_score }}
+                        <span class="text-base font-medium text-slate-500">
+                            /40
+                        </span>
+                    </p>
+
+                    <p class="text-xs text-slate-500 mt-1">
+                        Lowest: {{ lowest_score }}/40
+                    </p>
+
+                {% else %}
+
+                    <p class="text-3xl font-bold text-slate-400 mt-1">
+                        N/A
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+        <!-- Courses Needing Attention -->
+    <div>
+
+        <div class="mb-5">
+
+            <h2 class="text-xl font-semibold text-slate-900">
+                Courses Needing Attention
+            </h2>
+
+            <p class="text-sm text-slate-500 mt-1">
+                Courses where your current assessment score is below 20/40.
+            </p>
+
+        </div>
+
+
+        {% if underperforming_courses %}
+
+                <div class="space-y-4">
+
+                    {% for item in underperforming_courses %}
+
+                        <div
+                            class="bg-white
+                                border border-red-200
+                                rounded-2xl
+                                p-5
+                                shadow-sm"
+                        >
+
+                            <div
+                                class="flex flex-col
+                                    sm:flex-row
+                                    sm:items-center
+                                    sm:justify-between
+                                    gap-5"
+                            >
+
+                                <!-- Course Information -->
+                                <div class="flex items-center gap-4">
+
+                                    <div
+                                        class="w-11 h-11
+                                            rounded-xl
+                                            bg-red-100
+                                            flex items-center
+                                            justify-center
+                                            shrink-0"
+                                    >
+                                        <img
+                                            src="{% static 'icons/exclamation.svg' %}"
+                                            alt=""
+                                            class="w-6 h-6"
+                                        >
+                                    </div>
+
+                                    <div>
+
+                                        <p
+                                            class="text-sm
+                                                font-bold
+                                                text-green-700"
+                                        >
+                                            {{ item.course.course_code }}
+                                        </p>
+
+                                        <h3
+                                            class="text-base
+                                                font-semibold
+                                                text-slate-900
+                                                mt-1"
+                                        >
+                                            {{ item.course.name }}
+                                        </h3>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Score and Action -->
+                                <div
+                                    class="flex items-center
+                                        justify-between
+                                        sm:justify-end
+                                        gap-5"
+                                >
+
+                                    <div class="text-right">
+
+                                        <p class="text-xs text-slate-500">
+                                            Current Score
+                                        </p>
+
+                                        <p
+                                            class="text-xl
+                                                font-bold
+                                                text-red-600
+                                                mt-1"
+                                        >
+                                            {{ item.score }}/40
+                                        </p>
+
+                                    </div>
+
+
+                                    <a
+                                        href="{% url 'student_results' item.course.id %}"
+                                        class="inline-flex
+                                            items-center
+                                            justify-center
+                                            gap-2
+                                            bg-green-700
+                                            hover:bg-green-800
+                                            text-white
+                                            px-4 py-2.5
+                                            rounded-xl
+                                            text-sm
+                                            font-semibold
+                                            transition"
+                                    >
+
+                                        <img
+                                            src="{% static 'icons/eye_white.svg' %}"
+                                            alt=""
+                                            class="w-4 h-4"
+                                        >
+
+                                        View Result
+
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+        {% else %}
+
+                <!-- No Underperforming Courses -->
+                <div
+                    class="bg-green-50
+                        border border-green-200
+                        rounded-2xl
+                        p-8
+                        text-center"
+                >
+
+                    <div
+                        class="mx-auto
+                            w-14 h-14
+                            rounded-full
+                            bg-green-100
+                            flex items-center
+                            justify-center"
+                    >
+                        <img
+                            src="{% static 'icons/tick.svg' %}"
+                            alt=""
+                            class="w-7 h-7"
+                        >
+                    </div>
+
+                    <h3
+                        class="mt-4
+                            text-lg
+                            font-semibold
+                            text-green-800"
+                    >
+                        You're on track
+                    </h3>
+
+                    <p
+                        class="mt-1
+                            text-sm
+                            text-green-700"
+                    >
+                        No courses currently require attention.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+    </div>
+  
+
+</div>
+
+{% endblock %}

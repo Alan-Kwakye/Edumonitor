@@ -1,0 +1,379 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Student Result{% endblock %}
+
+{% block page_title %}Student Result{% endblock %}
+
+{% block content %}
+
+<div class="max-w-2xl">
+
+    <!-- Header -->
+    <div class="mb-8">
+
+        <div class="flex items-center gap-3">
+
+            <div
+                class="w-11 h-11
+                       rounded-xl
+                       bg-green-100
+                       flex items-center justify-center"
+            >
+
+                <img
+                    src="{% static 'icons/tick.svg' %}"
+                    alt=""
+                    class="w-6 h-6"
+                >
+
+            </div>
+
+            <div>
+
+                <p class="text-sm font-semibold text-green-700">
+                    {{ course.course_code }}
+                </p>
+
+                <h1 class="text-2xl font-bold text-slate-900 mt-1">
+                    {{ student.name }}
+                </h1>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="mt-4
+                   inline-flex
+                   items-center
+                   bg-slate-100
+                   text-slate-600
+                   px-3 py-1.5
+                   rounded-lg
+                   text-sm
+                   font-medium"
+        >
+            {{ student.index_num }}
+        </div>
+
+    </div>
+
+
+    <!-- Result Card -->
+    <div
+        class="bg-white
+               border border-slate-200
+               rounded-2xl
+               shadow-sm
+               overflow-hidden"
+    >
+
+        <!-- Assessment Header -->
+        <div
+            class="px-6 py-5
+                   border-b border-slate-200
+                   bg-slate-50"
+        >
+
+            <h2 class="text-lg font-semibold text-slate-900">
+                Assessment Results
+            </h2>
+
+            <p class="text-sm text-slate-500 mt-1">
+                Performance breakdown for {{ course.course_code }}.
+            </p>
+
+        </div>
+
+
+        <!-- Assessment Scores -->
+        <div class="p-6">
+
+            <div
+                class="grid grid-cols-1
+                       sm:grid-cols-2
+                       gap-4"
+            >
+
+                
+            {% if result.quiz_1 != None and result.quiz_2 != None %}
+
+                <!-- Quiz 1 -->
+                <div class="border border-slate-200 rounded-xl p-5 bg-white">
+                    <div class="flex items-center justify-between">
+                        <p class="text-sm font-medium text-slate-500">Quiz 1</p>
+                        <img src="{% static 'icons/tick.svg' %}"
+                            alt="" class="w-5 h-5">
+                    </div>
+
+                    <p class="text-2xl font-bold text-slate-900 mt-2">
+                        {{ result.quiz_1 }}
+                        <span class="text-sm font-medium text-slate-400">/ 10</span>
+                    </p>
+                </div>
+
+                <!-- Quiz 2 -->
+                <div class="border border-slate-200 rounded-xl p-5 bg-white">
+                    <div class="flex items-center justify-between">
+                        <p class="text-sm font-medium text-slate-500">Quiz 2</p>
+                        <img src="{% static 'icons/tick.svg' %}"
+                            alt="" class="w-5 h-5">
+                    </div>
+
+                    <p class="text-2xl font-bold text-slate-900 mt-2">
+                        {{ result.quiz_2 }}
+                        <span class="text-sm font-medium text-slate-400">/ 10</span>
+                    </p>
+                </div>
+
+            {% else %}
+
+                <!-- Single Quiz -->
+                <div class="border border-slate-200 rounded-xl p-5 bg-white">
+                    <div class="flex items-center justify-between">
+                        <p class="text-sm font-medium text-slate-500">Quiz</p>
+                        <img src="{% static 'icons/tick.svg' %}"
+                            alt="" class="w-5 h-5">
+                    </div>
+
+                    <p class="text-2xl font-bold text-slate-900 mt-2">
+                        {{ result.quiz }}
+                        <span class="text-sm font-medium text-slate-400">
+                            / {{ result.quiz_max }}
+                        </span>
+                    </p>
+                </div>
+
+            {% endif %}
+
+
+
+                <!-- Assignment -->
+                <div
+                    class="border border-slate-200
+                           rounded-xl
+                           p-5
+                           bg-white"
+                >
+
+                    <div class="flex items-center justify-between">
+
+                        <p class="text-sm font-medium text-slate-500">
+                            Assignment
+                        </p>
+
+                        <img
+                            src="{% static 'icons/tick.svg' %}"
+                            alt=""
+                            class="w-5 h-5"
+                        >
+
+                    </div>
+
+                    <p
+                        class="text-2xl
+                               font-bold
+                               text-slate-900
+                               mt-2"
+                    >
+                        {{ result.assignment }}
+                        <span
+                            class="text-sm
+                                   font-medium
+                                   text-slate-400"
+                        >
+                            / 10
+                        </span>
+                    </p>
+
+                </div>
+
+
+                <!-- Attendance -->
+                <div
+                    class="border border-slate-200
+                           rounded-xl
+                           p-5
+                           bg-white"
+                >
+
+                    <div class="flex items-center justify-between">
+
+                        <p class="text-sm font-medium text-slate-500">
+                            Attendance
+                        </p>
+
+                        <img
+                            src="{% static 'icons/tick.svg' %}"
+                            alt=""
+                            class="w-5 h-5"
+                        >
+
+                    </div>
+
+                    <p
+                        class="text-2xl
+                               font-bold
+                               text-slate-900
+                               mt-2"
+                    >
+                        {{ result.attendance }}
+                        <span
+                            class="text-sm
+                                   font-medium
+                                   text-slate-400"
+                        >
+                            / 10
+                        </span>
+                    </p>
+
+                </div>
+
+
+                <!-- Group Work -->
+            {% if result.group_work != None %}
+                <div
+                    class="border border-slate-200
+                           rounded-xl
+                           p-5
+                           bg-white">
+
+                    <div class="flex items-center justify-between">
+
+                        <p class="text-sm font-medium text-slate-500">
+                            Group Work
+                        </p>
+
+                        <img
+                            src="{% static 'icons/tick.svg' %}"
+                            alt=""
+                            class="w-5 h-5"
+                        >
+
+                    </div>
+
+                    <p
+                        class="text-2xl
+                               font-bold
+                               text-slate-900
+                               mt-2"
+                    >
+                        {{ result.group_work }}
+                        <span
+                            class="text-sm
+                                   font-medium
+                                   text-slate-400"
+                        >
+                            / 10
+                        </span>
+                    </p>
+
+                </div>
+            {%endif%}
+            </div>
+
+            
+
+
+            <!-- Total -->
+            <div
+                class="mt-6
+                       bg-green-50
+                       border border-green-200
+                       rounded-xl
+                       p-6"
+            >
+
+                <p
+                    class="text-sm
+                           font-semibold
+                           text-green-700"
+                >
+                    Total Assessment
+                </p>
+
+                <p
+                    class="text-4xl
+                           font-bold
+                           text-green-800
+                           mt-2"
+                >
+                    {{ result.total }}
+                    <span
+                        class="text-lg
+                               font-semibold
+                               text-green-600"
+                    >
+                        / 40
+                    </span>
+                </p>
+
+            </div>
+
+
+            <!-- Actions -->
+            <div
+                class="flex flex-col
+                       sm:flex-row
+                       gap-3
+                       mt-8"
+            >
+
+                <a
+                    href="{% url 'results_update' course.id student.id %}"
+                    class="inline-flex
+                           items-center
+                           justify-center
+                           gap-2
+                           bg-green-700
+                           hover:bg-green-800
+                           text-white
+                           px-5 py-3
+                           rounded-xl
+                           text-sm
+                           font-semibold
+                           transition"
+                >
+
+                    <img
+                        src="{% static 'icons/update_white.svg' %}"
+                        alt=""
+                        class="w-4 h-4"
+                    >
+
+                    Edit Result
+
+                </a>
+
+
+                <a
+                    href="{% url 'lecturer_course' course.id %}"
+                    class="inline-flex
+                           items-center
+                           justify-center
+                           gap-2
+                           bg-slate-100
+                           hover:bg-slate-200
+                           text-slate-700
+                           px-5 py-3
+                           rounded-xl
+                           text-sm
+                           font-semibold
+                           transition"
+                >
+
+                    Back to Course
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Edit Course | Edumonitor
+{% endblock %}
+
+{% block page_title %}
+Edit Course
+{% endblock %}
+
+{% block content %}
+
+<div class="max-w-3xl mx-auto">
+
+    <!-- Page Header -->
+    <div class="flex items-center gap-4 mb-6">
+
+        <div
+            class="w-12 h-12
+                   rounded-xl
+                   bg-green-100
+                   flex items-center
+                   justify-center"
+        >
+            <img
+                src="{% static 'icons/update.svg' %}"
+                alt=""
+                class="w-6 h-6"
+            >
+        </div>
+
+        <div>
+            <h1 class="text-2xl font-bold text-slate-900">
+                Edit Course
+            </h1>
+
+            <p class="text-slate-500 mt-1">
+                Update the information for {{ course.name }}.
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- Edit Form -->
+    <div
+        class="bg-white
+               border border-slate-200
+               rounded-2xl
+               shadow-sm
+               p-6 md:p-8"
+    >
+
+        <form
+            action="{% url 'course_update' course.id %}"
+            method="POST"
+            class="space-y-6"
+        >
+
+            {% csrf_token %}
+
+
+            <!-- Form Fields -->
+            <div class="space-y-5">
+
+                {{ form.as_p }}
+
+            </div>
+
+
+            <!-- Actions -->
+            <div
+                class="flex flex-col
+                       sm:flex-row
+                       items-stretch sm:items-center
+                       gap-3
+                       pt-4
+                       border-t border-slate-200"
+            >
+
+                <button
+                    type="submit"
+                    class="inline-flex
+                           items-center
+                           justify-center
+                           gap-2
+                           rounded-xl
+                           bg-green-700
+                           px-6 py-3
+                           text-sm
+                           font-semibold
+                           text-white
+                           hover:bg-green-800
+                           transition
+                           duration-200
+                           cursor-pointer"
+                >
+
+                    <img
+                        src="{% static 'icons/save.svg' %}"
+                        alt=""
+                        class="w-5 h-5"
+                    >
+
+                    Save Changes
+
+                </button>
+
+
+                <a
+                    href="{% url 'course_detail' course.id %}"
+                    class="inline-flex
+                           items-center
+                           justify-center
+                           rounded-xl
+                           bg-slate-100
+                           border border-slate-200
+                           px-6 py-3
+                           text-sm
+                           font-semibold
+                           text-slate-700
+                           hover:bg-slate-200
+                           transition
+                           duration-200"
+                >
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+   
+
+</div>
+
+{% endblock %}

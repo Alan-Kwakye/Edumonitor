@@ -1,0 +1,309 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Import Students | Edumonitor{% endblock %}
+{% block page_title %}Import Students{% endblock %}
+
+{% block content %}
+
+<div class="max-w-3xl mx-auto">
+
+    <!-- Header -->
+    <div class="mb-8">
+
+        <div class="flex items-center gap-4">
+
+            <div
+                class="w-12 h-12
+                       rounded-xl
+                       bg-green-100
+                       flex items-center
+                       justify-center
+                       shrink-0"
+            >
+                <img
+                    src="{% static 'icons/students.svg' %}"
+                    alt=""
+                    class="w-6 h-6"
+                >
+            </div>
+
+            <div>
+                <h1 class="text-2xl font-bold text-slate-900">
+                    Import Students
+                </h1>
+
+                <p class="text-slate-500 mt-1">
+                    Upload a CSV file to create multiple student accounts.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Success Message -->
+    {% if imported_count > 0 %}
+
+        <div
+            class="mb-6
+                   bg-green-50
+                   border border-green-200
+                   rounded-2xl
+                   p-5"
+        >
+
+            <div class="flex items-start gap-4">
+
+                <div
+                    class="w-10 h-10
+                           rounded-lg
+                           bg-green-100
+                           flex items-center
+                           justify-center
+                           shrink-0"
+                >
+                    <img
+                        src="{% static 'icons/tick.svg' %}"
+                        alt=""
+                        class="w-5 h-5"
+                    >
+                </div>
+
+                <div>
+                    <h2 class="text-green-800 font-semibold">
+                        Import completed
+                    </h2>
+
+                    <p class="text-green-700 text-sm mt-1">
+                        {{ imported_count }}
+                        student{{ imported_count|pluralize }}
+                        imported successfully.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Error Messages -->
+    {% if errors %}
+
+        <div
+            class="mb-6
+                   bg-red-50
+                   border border-red-200
+                   rounded-2xl
+                   p-5"
+        >
+
+            <div class="flex items-start gap-4">
+
+                <div
+                    class="w-10 h-10
+                           rounded-lg
+                           bg-red-100
+                           flex items-center
+                           justify-center
+                           shrink-0"
+                >
+                    <img
+                        src="{% static 'icons/exclamation.svg' %}"
+                        alt=""
+                        class="w-5 h-5"
+                    >
+                </div>
+
+                <div class="min-w-0">
+
+                    <h2 class="text-red-800 font-semibold">
+                        Import Errors
+                    </h2>
+
+                    <ul
+                        class="mt-3
+                               space-y-2
+                               text-sm
+                               text-red-700"
+                    >
+                        {% for error in errors %}
+                            <li>
+                                {{ error }}
+                            </li>
+                        {% endfor %}
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Import Form -->
+    <div
+        class="bg-white
+               border border-slate-200
+               rounded-2xl
+               shadow-sm
+               overflow-hidden"
+    >
+
+        <!-- Card Header -->
+        <div
+            class="px-6 py-5
+                   border-b border-slate-200
+                   bg-slate-50"
+        >
+
+            <h2 class="text-lg font-semibold text-slate-900">
+                Upload CSV File
+            </h2>
+
+            <p class="text-sm text-slate-500 mt-1">
+                Select the CSV file containing the student information.
+            </p>
+
+        </div>
+
+
+        <!-- Form -->
+        <div class="p-6 sm:p-8">
+
+            <form
+                method="POST"
+                enctype="multipart/form-data"
+            >
+
+                {% csrf_token %}
+
+                <div class="mb-6">
+
+                    {{ form.as_p }}
+
+                </div>
+
+
+                <!-- Actions -->
+                <div
+                    class="flex flex-col
+                           sm:flex-row
+                           items-stretch
+                           sm:items-center
+                           gap-3
+                           pt-6
+                           border-t border-slate-200"
+                >
+
+                    <button
+                        type="submit"
+                        class="inline-flex
+                               items-center
+                               justify-center
+                               gap-2
+                               bg-green-700
+                               hover:bg-green-800
+                               text-white
+                               px-6 py-3
+                               rounded-xl
+                               text-sm
+                               font-semibold
+                               transition
+                               cursor-pointer"
+                    >
+
+                        <img
+                            src="{% static 'icons/import.svg' %}"
+                            alt=""
+                            class="w-4 h-4"
+                        >
+
+                        Import Students
+
+                    </button>
+
+
+                    <a
+                        href="{% url 'student_list' %}"
+                        class="inline-flex
+                               items-center
+                               justify-center
+                               bg-white
+                               border border-slate-300
+                               hover:bg-slate-50
+                               text-slate-700
+                               px-6 py-3
+                               rounded-xl
+                               text-sm
+                               font-semibold
+                               transition"
+                    >
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- CSV Information -->
+    <div
+        class="mt-6
+               bg-green-50
+               border border-green-100
+               rounded-2xl
+               p-5"
+    >
+
+        <div class="flex items-start gap-4">
+
+            <div
+                class="w-10 h-10
+                       rounded-lg
+                       bg-white
+                       border border-green-200
+                       flex items-center
+                       justify-center
+                       shrink-0"
+            >
+                <img
+                    src="{% static 'icons/courses.svg' %}"
+                    alt=""
+                    class="w-5 h-5"
+                >
+            </div>
+
+            <div>
+
+                <h3 class="text-sm font-semibold text-slate-900">
+                    CSV format
+                </h3>
+
+                <p class="text-sm text-slate-600 mt-1">
+                    The CSV file should contain the required student
+                    information, including index number, name, programme,
+                    department, and level.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    
+
+</div>
+
+{% endblock %}

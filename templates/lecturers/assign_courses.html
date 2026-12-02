@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Assign Courses | Edumonitor{% endblock %}
+{% block page_title %}Assign Courses{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto space-y-8">
+    <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center shrink-0">
+            <img src="{% static 'icons/courses.svg' %}" alt="" class="w-6 h-6">
+        </div>
+        <div>
+            <h1 class="text-2xl font-bold text-slate-900">Assign Courses</h1>
+            <p class="text-slate-500 mt-1">Choose courses to assign to <span class="font-semibold text-slate-900">{{ lecturer.name }}</span>.</p>
+        </div>
+    </div>
+
+    <form method="POST" id="assign-courses-form" class="space-y-8">
+        {% csrf_token %}
+        <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+            <div class="px-8 py-6 border-b border-slate-200">
+                <h2 class="text-lg font-semibold text-slate-900">Find Courses</h2>
+                <p class="text-sm text-slate-500 mt-1">Choose a programme and level. Available courses refresh automatically.</p>
+            </div>
+            <div class="p-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="{{ form.programme.id_for_label }}" class="block text-sm font-semibold text-slate-700 mb-2">{{ form.programme.label }}</label>
+                        {{ form.programme }}
+                        {% if form.programme.errors %}<p class="mt-2 text-sm text-red-600">{{ form.programme.errors }}</p>{% endif %}
+                    </div>
+                    <div>
+                        <label for="{{ form.level.id_for_label }}" class="block text-sm font-semibold text-slate-700 mb-2">{{ form.level.label }}</label>
+                        {{ form.level }}
+                        {% if form.level.errors %}<p class="mt-2 text-sm text-red-600">{{ form.level.errors }}</p>{% endif %}
+                    </div>
+                </div>
+                <p id="course-filter-status" class="text-xs text-slate-500 mt-4" aria-live="polite">Choose both fields to load courses.</p>
+            </div>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+            <div class="px-8 py-6 border-b border-slate-200 flex items-center justify-between">
+                <div>
+                    <h2 class="text-lg font-semibold text-slate-900">Available Courses</h2>
+                    <p class="text-sm text-slate-500 mt-1">Select one or more courses. Already assigned courses are hidden.</p>
+                </div>
+                <div class="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center">
+                    <img src="{% static 'icons/courses.svg' %}" alt="" class="w-5 h-5">
+                </div>
+            </div>
+            <div class="p-8">
+                <div id="course-selection-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {% include 'lecturers/partials/available_courses.html' %}
+                </div>
+                <div class="flex flex-col-reverse sm:flex-row sm:justify-between gap-3 mt-8 pt-6 border-t border-slate-200">
+                    <a href="{% url 'lecturer_list' %}" class="inline-flex items-center justify-center bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 px-5 py-3 rounded-xl text-sm font-semibold transition">Cancel</a>
+                    <button type="submit" class="inline-flex items-center justify-center gap-2 bg-green-700 hover:bg-green-800 text-white px-6 py-3 rounded-xl text-sm font-semibold transition shadow-sm">
+                        <img src="{% static 'icons/save.svg' %}" alt="" class="w-5 h-5"> Assign Selected Courses
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+(() => {
+    const programme = document.getElementById('{{ form.programme.id_for_label }}');
+    const level = document.getElementById('{{ form.level.id_for_label }}');
+    const courseContainer = document.getElementById('course-selection-container');
+    const status = document.getElementById('course-filter-status');
+    let activeController;
+
+    async function refreshCourses() {
+        if (!programme.value || !level.value) {
+            courseContainer.innerHTML = '<div class="md:col-span-2 text-center py-10 text-sm text-slate-500">Choose a programme and level to see available courses.</div>';
+            status.textContent = 'Choose both fields to load courses.';
+            return;
+        }
+
+        if (activeController) activeController.abort();
+        activeController = new AbortController();
+        status.textContent = 'Loading available courses…';
+        courseContainer.setAttribute('aria-busy', 'true');
+
+        try {
+            const url = new URL(window.location.href);
+            url.search = new URLSearchParams({programme: programme.value, level: level.value}).toString();
+            const response = await fetch(url, {
+                headers: {'X-Requested-With': 'XMLHttpRequest'},
+                signal: activeController.signal
+            });
+            if (!response.ok) throw new Error('Could not load courses');
+            const data = await response.json();
+            courseContainer.innerHTML = data.html;
+            status.textContent = 'Available courses updated.';
+        } catch (error) {
+            if (error.name !== 'AbortError') status.textContent = 'Could not load courses. Please change the filters or reload the page.';
+        } finally {
+            courseContainer.removeAttribute('aria-busy');
+        }
+    }
+
+    programme.addEventListener('change', refreshCourses);
+    level.addEventListener('change', refreshCourses);
+    if (programme.value && level.value) refreshCourses();
+})();
+</script>
+{% endblock %}

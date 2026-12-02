@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Update Lecturer | Edumonitor{% endblock %}
+
+{% block page_title %}Update Lecturer{% endblock %}
+
+{% block content %}
+
+<div class="max-w-3xl mx-auto">
+
+    <!-- Page Header -->
+    <div class="mb-8">
+
+        <div class="flex items-center gap-3">
+
+            <div
+                class="w-11 h-11
+                       rounded-xl
+                       bg-green-100
+                       flex items-center justify-center"
+            >
+
+                <img
+                    src="{% static 'icons/update.svg' %}"
+                    alt=""
+                    class="w-6 h-6"
+                >
+
+            </div>
+
+            <div>
+
+                <h1 class="text-2xl font-bold text-slate-900">
+                    Update Lecturer
+                </h1>
+
+                <p class="text-slate-500 mt-1">
+                    Update the lecturer's information.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Form Card -->
+    <div
+        class="bg-white
+               border border-slate-200
+               rounded-2xl
+               shadow-sm
+               overflow-hidden"
+    >
+
+        <!-- Card Header -->
+        <div
+            class="px-8 py-6
+                   border-b border-slate-200"
+        >
+
+            <h2 class="text-lg font-semibold text-slate-900">
+                Lecturer Information
+            </h2>
+
+            <p class="text-sm text-slate-500 mt-1">
+                Make the necessary changes and save them.
+            </p>
+
+        </div>
+
+
+        <!-- Form -->
+        <div class="p-8">
+
+            <form method="POST" class="space-y-6">
+
+                {% csrf_token %}
+
+
+                {% for field in form %}
+
+                    <div>
+
+                        <label
+                            for="{{ field.id_for_label }}"
+                            class="block
+                                   text-sm
+                                   font-semibold
+                                   text-slate-700
+                                   mb-2"
+                        >
+                            {{ field.label }}
+                        </label>
+
+
+                        {{ field }}
+
+
+                        {% if field.help_text %}
+
+                            <p
+                                class="text-xs
+                                       text-slate-500
+                                       mt-1"
+                            >
+                                {{ field.help_text }}
+                            </p>
+
+                        {% endif %}
+
+
+                        {% if field.errors %}
+
+                            <div
+                                class="mt-2
+                                       text-sm
+                                       text-red-600"
+                            >
+                                {{ field.errors }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+
+                <!-- Actions -->
+                <div
+                    class="flex flex-col-reverse
+                           sm:flex-row
+                           sm:justify-end
+                           gap-3
+                           pt-6
+                           border-t border-slate-200"
+                >
+
+                    <a
+                        href="{% url 'lecturer_list' %}"
+                        class="inline-flex
+                               items-center
+                               justify-center
+                               px-5 py-3
+                               rounded-xl
+                               border border-slate-300
+                               text-slate-700
+                               hover:bg-slate-50
+                               text-sm
+                               font-semibold
+                               transition"
+                    >
+                        Cancel
+                    </a>
+
+
+                    <button
+                        type="submit"
+                        class="inline-flex
+                               items-center
+                               justify-center
+                               gap-2
+                               bg-green-700
+                               hover:bg-green-800
+                               text-white
+                               px-5 py-3
+                               rounded-xl
+                               text-sm
+                               font-semibold
+                               transition
+                               shadow-sm"
+                    >
+
+                        <img
+                            src="{% static 'icons/save.svg' %}"
+                            alt=""
+                            class="w-5 h-5"
+                        >
+
+                        Save Changes
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

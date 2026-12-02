@@ -1,0 +1,783 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Lecturer Dashboard | Edumonitor{% endblock %}
+{% block page_title %}Lecturer Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="space-y-8">
+
+    <!-- Welcome -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+        <div class="flex items-center gap-3">
+
+            <div
+                class="w-12 h-12 rounded-2xl
+                       bg-green-100
+                       flex items-center justify-center
+                       transition-all duration-200
+                       hover:bg-green-200
+                       hover:scale-105"
+            >
+                <img
+                    src="{% static 'icons/lecturers.svg' %}"
+                    alt=""
+                    class="w-6 h-6"
+                >
+            </div>
+
+            <div>
+
+                <h1 class="text-2xl font-bold text-slate-900">
+                    Welcome, {{ lecturer.name }}
+                </h1>
+
+                <p class="text-slate-500 mt-1">
+                    Here's an overview of your students' performance.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Summary Cards -->
+    <div
+        class="grid grid-cols-1
+               sm:grid-cols-2
+               lg:grid-cols-4
+               gap-5"
+    >
+
+        <!-- Courses Taught -->
+        <div
+            class="group bg-white
+                   border border-slate-200
+                   rounded-2xl
+                   p-6
+                   shadow-sm
+                   hover:shadow-md
+                   hover:border-green-200
+                   transition-all duration-200"
+        >
+
+            <div class="flex items-center justify-between">
+
+                <div>
+
+                    <p class="text-sm font-medium text-slate-500">
+                        Courses Taught
+                    </p>
+
+                    <p
+                        class="text-3xl
+                               font-bold
+                               text-slate-900
+                               mt-2"
+                    >
+                        {{ courses_taught }}
+                    </p>
+
+                </div>
+
+                <div
+                    class="w-11 h-11
+                           rounded-xl
+                           bg-green-100
+                           flex items-center justify-center
+                           group-hover:bg-green-200
+                           transition-colors duration-200"
+                >
+                    <img
+                        src="{% static 'icons/courses.svg' %}"
+                        alt=""
+                        class="w-6 h-6"
+                    >
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Total Students -->
+        <div
+            class="group bg-white
+                   border border-slate-200
+                   rounded-2xl
+                   p-6
+                   shadow-sm
+                   hover:shadow-md
+                   hover:border-green-200
+                   transition-all duration-200"
+        >
+
+            <div class="flex items-center justify-between">
+
+                <div>
+
+                    <p class="text-sm font-medium text-slate-500">
+                        Total Students
+                    </p>
+
+                    <p
+                        class="text-3xl
+                               font-bold
+                               text-slate-900
+                               mt-2"
+                    >
+                        {{ total_students }}
+                    </p>
+
+                </div>
+
+                <div
+                    class="w-11 h-11
+                           rounded-xl
+                           bg-green-100
+                           flex items-center justify-center
+                           group-hover:bg-green-200
+                           transition-colors duration-200"
+                >
+                    <img
+                        src="{% static 'icons/students.svg' %}"
+                        alt=""
+                        class="w-6 h-6"
+                    >
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Average Score -->
+        <div
+            class="group bg-white
+                   border border-slate-200
+                   rounded-2xl
+                   p-6
+                   shadow-sm
+                   hover:shadow-md
+                   hover:border-green-200
+                   transition-all duration-200"
+        >
+
+            <div class="flex items-center justify-between">
+
+                <div>
+
+                    <p class="text-sm font-medium text-slate-500">
+                        Average Score
+                    </p>
+
+                    {% if average_score != None %}
+
+                        <p
+                            class="text-3xl
+                                   font-bold
+                                   text-slate-900
+                                   mt-2"
+                        >
+                            {{ average_score|floatformat:1 }}/40
+                        </p>
+
+                    {% else %}
+
+                        <p
+                            class="text-3xl
+                                   font-bold
+                                   text-slate-400
+                                   mt-2"
+                        >
+                            N/A
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+                <div
+                    class="w-11 h-11
+                           rounded-xl
+                           bg-green-100
+                           flex items-center justify-center
+                           group-hover:bg-green-200
+                           transition-colors duration-200"
+                >
+                    <img
+                        src="{% static 'icons/tick.svg' %}"
+                        alt=""
+                        class="w-6 h-6"
+                    >
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Students Needing Attention -->
+        <div
+            class="group bg-white
+                   border border-slate-200
+                   rounded-2xl
+                   p-6
+                   shadow-sm
+                   hover:shadow-md
+                   hover:border-red-200
+                   transition-all duration-200"
+        >
+
+            <div class="flex items-center justify-between">
+
+                <div>
+
+                    <p class="text-sm font-medium text-slate-500">
+                        Students Needing Attention
+                    </p>
+
+                    <p
+                        class="text-3xl
+                               font-bold
+                               text-slate-900
+                               mt-2"
+                    >
+                        {{ students_at_risk|length }}
+                    </p>
+
+                </div>
+
+                <div
+                    class="w-11 h-11
+                           rounded-xl
+                           bg-red-100
+                           flex items-center justify-center
+                           group-hover:bg-red-200
+                           transition-colors duration-200"
+                >
+                    <img
+                        src="{% static 'icons/exclamation.svg' %}"
+                        alt=""
+                        class="w-6 h-6"
+                    >
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Students Needing Attention -->
+    <div
+        class="bg-white
+               border border-slate-200
+               rounded-2xl
+               shadow-sm
+               overflow-hidden"
+    >
+
+        <!-- Section Header -->
+        <div
+            class="px-6 py-6
+                   border-b border-slate-200
+                   flex flex-col sm:flex-row
+                   sm:items-center
+                   sm:justify-between
+                   gap-4"
+        >
+
+            <div>
+
+                <div class="flex items-center gap-3">
+
+                    <div
+                        class="w-9 h-9
+                               rounded-lg
+                               bg-red-100
+                               flex items-center justify-center"
+                    >
+                        <img
+                            src="{% static 'icons/exclamation.svg' %}"
+                            alt=""
+                            class="w-5 h-5"
+                        >
+                    </div>
+
+                    <h2 class="text-lg font-semibold text-slate-900">
+                        Students Needing Attention
+                    </h2>
+
+                </div>
+
+                <p class="text-sm text-slate-500 mt-2">
+                    Students with an assessment score below 20/40.
+                </p>
+
+            </div>
+
+            {% if students_at_risk %}
+                <span
+                    class="inline-flex items-center
+                           rounded-full
+                           bg-red-100
+                           px-3 py-1.5
+                           text-xs
+                           font-bold
+                           text-red-700
+                           w-fit"
+                >
+                    {{ students_at_risk|length }} needing attention
+                </span>
+            {% endif %}
+
+        </div>
+
+
+        {% if students_at_risk %}
+
+            <div class="overflow-x-auto">
+
+                <table class="w-full text-left">
+
+                    <thead class="bg-slate-50">
+
+                        <tr>
+
+                            <th
+                                class="px-6 py-4
+                                       text-xs font-semibold
+                                       uppercase tracking-wide
+                                       text-slate-500"
+                            >
+                                Student
+                            </th>
+
+                            <th
+                                class="px-6 py-4
+                                       text-xs font-semibold
+                                       uppercase tracking-wide
+                                       text-slate-500"
+                            >
+                                Index Number
+                            </th>
+
+                            <th
+                                class="px-6 py-4
+                                       text-xs font-semibold
+                                       uppercase tracking-wide
+                                       text-slate-500"
+                            >
+                                Course
+                            </th>
+
+                            <th
+                                class="px-6 py-4
+                                       text-xs font-semibold
+                                       uppercase tracking-wide
+                                       text-slate-500"
+                            >
+                                Score
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody class="divide-y divide-slate-100">
+
+                        {% for item in students_at_risk %}
+
+                            <tr
+                                class="hover:bg-red-50/40
+                                       transition-colors duration-150"
+                            >
+
+                                <td
+                                    class="px-6 py-4
+                                           text-sm
+                                           font-semibold
+                                           text-slate-900"
+                                >
+                                    {{ item.student.name }}
+                                </td>
+
+
+                                <td
+                                    class="px-6 py-4
+                                           text-sm
+                                           text-slate-600"
+                                >
+                                    {{ item.student.index_num }}
+                                </td>
+
+
+                                <td class="px-6 py-4">
+
+                                    <div class="flex flex-col">
+
+                                        <span
+                                            class="font-semibold
+                                                   text-green-700"
+                                        >
+                                            {{ item.course.course_code }}
+                                        </span>
+
+                                        <span
+                                            class="text-sm
+                                                   text-slate-500
+                                                   mt-0.5"
+                                        >
+                                            {{ item.course.name }}
+                                        </span>
+
+                                    </div>
+
+                                </td>
+
+
+                                <td class="px-6 py-4">
+
+                                    <span
+                                        class="inline-flex
+                                               items-center
+                                               rounded-full
+                                               bg-red-100
+                                               px-3 py-1
+                                               text-xs
+                                               font-bold
+                                               text-red-700"
+                                    >
+                                        {{ item.score }}/40
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="py-14 px-6 text-center">
+
+                <div
+                    class="mx-auto
+                           w-14 h-14
+                           rounded-full
+                           bg-green-100
+                           flex items-center justify-center"
+                >
+
+                    <img
+                        src="{% static 'icons/tick.svg' %}"
+                        alt=""
+                        class="w-7 h-7"
+                    >
+
+                </div>
+
+                <h3
+                    class="mt-4
+                           text-lg font-semibold
+                           text-slate-900"
+                >
+                    No students need attention
+                </h3>
+
+                <p
+                    class="mt-1
+                           text-sm text-slate-500"
+                >
+                    All recorded assessment scores are currently at or above 20/40.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- My Courses -->
+    <div>
+
+        <!-- Section Header -->
+        <div
+            class="flex flex-col
+                   sm:flex-row
+                   sm:items-center
+                   sm:justify-between
+                   gap-3
+                   mb-5"
+        >
+
+            <div>
+
+                <h2
+                    class="text-xl
+                           font-semibold
+                           text-slate-900"
+                >
+                    My Courses
+                </h2>
+
+                <p class="text-sm text-slate-500 mt-1">
+                    Courses currently assigned to you.
+                </p>
+
+            </div>
+
+
+            <a
+                href="{% url 'lecturer_courses' %}"
+                class="inline-flex
+                       items-center
+                       gap-2
+                       text-sm
+                       font-semibold
+                       text-green-700
+                       hover:text-green-900
+                       hover:gap-3
+                       transition-all duration-200"
+            >
+
+                View All
+
+                <img
+                    src="{% static 'icons/arrow_right.svg' %}"
+                    alt=""
+                    class="w-4 h-4"
+                >
+
+            </a>
+
+        </div>
+
+
+        {% if courses %}
+
+            <div
+                class="grid grid-cols-1
+                       md:grid-cols-2
+                       lg:grid-cols-3
+                       gap-5"
+            >
+
+                {% for course in courses %}
+
+                    <div
+                        class="group bg-white
+                               border border-slate-200
+                               rounded-2xl
+                               p-6
+                               shadow-sm
+                               hover:border-green-300
+                               hover:shadow-md
+                               hover:-translate-y-1
+                               transition-all duration-200"
+                    >
+
+                        <div
+                            class="flex items-start
+                                   justify-between
+                                   gap-4"
+                        >
+
+                            <div>
+
+                                <p
+                                    class="text-sm
+                                           font-bold
+                                           text-green-700"
+                                >
+                                    {{ course.course_code }}
+                                </p>
+
+                                <h3
+                                    class="text-lg
+                                           font-semibold
+                                           text-slate-900
+                                           mt-1"
+                                >
+                                    {{ course.name }}
+                                </h3>
+
+                            </div>
+
+
+                            <div
+                                class="w-10 h-10
+                                       rounded-lg
+                                       bg-green-100
+                                       flex items-center
+                                       justify-center
+                                       shrink-0
+                                       group-hover:bg-green-200
+                                       transition-colors duration-200"
+                            >
+
+                                <img
+                                    src="{% static 'icons/courses.svg' %}"
+                                    alt=""
+                                    class="w-5 h-5"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Course Details -->
+                        <div
+                            class="mt-5
+                                   flex flex-wrap
+                                   gap-2"
+                        >
+
+                            <span
+                                class="bg-green-100
+                                       text-green-700
+                                       px-3 py-1
+                                       rounded-full
+                                       text-xs
+                                       font-semibold"
+                            >
+                                Level {{ course.level }}
+                            </span>
+
+                            <span
+                                class="bg-slate-100
+                                       text-slate-600
+                                       px-3 py-1
+                                       rounded-full
+                                       text-xs
+                                       font-semibold"
+                            >
+                                Semester {{ course.semester }}
+                            </span>
+
+                            <span
+                                class="bg-slate-100
+                                       text-slate-600
+                                       px-3 py-1
+                                       rounded-full
+                                       text-xs
+                                       font-semibold"
+                            >
+                                {{ course.credit_hours }}
+                                Credit
+                                {% if course.credit_hours != 1 %}
+                                    Hours
+                                {% else %}
+                                    Hour
+                                {% endif %}
+                            </span>
+
+                        </div>
+
+
+                        <!-- View Course -->
+                        <a
+                            href="{% url 'lecturer_course' course.id %}"
+                            class="mt-6
+                                   inline-flex
+                                   items-center
+                                   justify-center
+                                   gap-2
+                                   w-full
+                                   bg-green-700
+                                   hover:bg-green-800
+                                   active:scale-[0.98]
+                                   text-white
+                                   px-4 py-3
+                                   rounded-xl
+                                   text-sm
+                                   font-semibold
+                                   transition-all duration-200"
+                        >
+
+                            View Course
+
+                            <img
+                                src="{% static 'icons/arrow_right_white.svg' %}"
+                                alt=""
+                                class="w-4 h-4
+                                       group-hover:translate-x-1
+                                       transition-transform duration-200"
+                            >
+
+                        </a>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div
+                class="bg-white
+                       border border-slate-200
+                       rounded-2xl
+                       shadow-sm
+                       p-10
+                       text-center"
+            >
+
+                <div
+                    class="mx-auto
+                           w-14 h-14
+                           rounded-full
+                           bg-green-100
+                           flex items-center justify-center"
+                >
+
+                    <img
+                        src="{% static 'icons/courses.svg' %}"
+                        alt=""
+                        class="w-7 h-7"
+                    >
+
+                </div>
+
+                <h3
+                    class="mt-4
+                           text-lg
+                           font-semibold
+                           text-slate-900"
+                >
+                    No assigned courses
+                </h3>
+
+                <p
+                    class="mt-1
+                           text-sm
+                           text-slate-500"
+                >
+                    You currently have no assigned courses.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Add Student | Edumonitor
+{% endblock %}
+
+{% block page_title %}
+Add Student
+{% endblock %}
+
+{% block content %}
+
+<div class="max-w-3xl mx-auto">
+
+    <!-- Header -->
+    <div class="mb-8">
+
+        <div class="flex items-center gap-3">
+
+            <div
+                class="w-11 h-11
+                       rounded-xl
+                       bg-green-100
+                       flex items-center justify-center"
+            >
+
+                <img
+                    src="{% static 'icons/plus_black.svg' %}"
+                    alt=""
+                    class="w-6 h-6"
+                >
+
+            </div>
+
+            <div>
+
+                <h1 class="text-2xl font-bold text-slate-900">
+                    Add Student
+                </h1>
+
+                <p class="text-slate-500 mt-1">
+                    Create a student account and enter their academic information.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Form Card -->
+    <div
+        class="bg-white
+               border border-slate-200
+               rounded-2xl
+               shadow-sm
+               p-8"
+    >
+
+        <div class="mb-6">
+
+            <h2 class="text-lg font-semibold text-slate-900">
+                Student Information
+            </h2>
+
+            <p class="text-sm text-slate-500 mt-1">
+                Enter the student's details below.
+            </p>
+
+        </div>
+
+
+        <form
+            action="{% url 'student_create' %}"
+            method="POST"
+        >
+
+            {% csrf_token %}
+
+            <div class="space-y-5">
+
+                {{ form.as_p }}
+
+            </div>
+
+
+            <!-- Buttons -->
+            <div
+                class="flex flex-col
+                       sm:flex-row
+                       gap-3
+                       mt-8"
+            >
+
+                <button
+                    type="submit"
+                    class="inline-flex
+                           items-center
+                           justify-center
+                           gap-2
+                           rounded-xl
+                           bg-green-700
+                           px-6 py-3
+                           text-sm
+                           font-semibold
+                           text-white
+                           hover:bg-green-800
+                           transition"
+                >
+
+                    <img
+                        src="{% static 'icons/save.svg' %}"
+                        alt=""
+                        class="w-4 h-4"
+                    >
+
+                    Add Student
+
+                </button>
+
+
+                <a
+                    href="{% url 'student_list' %}"
+                    class="inline-flex
+                           items-center
+                           justify-center
+                           rounded-xl
+                           bg-slate-100
+                           px-6 py-3
+                           text-sm
+                           font-semibold
+                           text-slate-700
+                           hover:bg-slate-200
+                           transition"
+                >
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,188 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Unassign Course{% endblock %}
+{% block page_title %}Unassign Course{% endblock %}
+
+{% block content %}
+
+<div class="max-w-xl mx-auto">
+
+    <div
+        class="bg-white
+               border border-slate-200
+               rounded-2xl
+               shadow-sm
+               overflow-hidden"
+    >
+
+        <!-- Warning Header -->
+        <div
+            class="bg-red-50
+                   border-b border-red-100
+                   px-6 py-5"
+        >
+
+            <div class="flex items-center gap-3">
+
+                <div
+                    class="w-11 h-11
+                           rounded-xl
+                           bg-red-100
+                           flex items-center justify-center"
+                >
+
+                    <img
+                        src="{% static 'icons/exclamation.svg' %}"
+                        alt=""
+                        class="w-6 h-6"
+                    >
+
+                </div>
+
+                <div>
+
+                    <h1 class="text-xl font-bold text-red-800">
+                        Unassign Course
+                    </h1>
+
+                    <p class="text-sm text-red-600 mt-1">
+                        Confirm course assignment removal
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Content -->
+        <div class="p-6">
+
+            <p class="text-slate-600 leading-relaxed">
+                Are you sure you want to unassign this course from
+                <span class="font-semibold text-slate-900">
+                    {{ lecturer.name }}
+                </span>?
+            </p>
+
+
+            <!-- Course Information -->
+            <div
+                class="bg-slate-50
+                       border border-slate-200
+                       rounded-xl
+                       p-5
+                       mt-6"
+            >
+
+                <div class="flex items-start gap-4">
+
+                    <div
+                        class="w-10 h-10
+                               rounded-lg
+                               bg-green-100
+                               flex items-center
+                               justify-center
+                               shrink-0"
+                    >
+
+                        <img
+                            src="{% static 'icons/courses.svg' %}"
+                            alt=""
+                            class="w-5 h-5"
+                        >
+
+                    </div>
+
+                    <div>
+
+                        <p
+                            class="text-sm
+                                   font-bold
+                                   text-green-700"
+                        >
+                            {{ course.course_code }}
+                        </p>
+
+                        <p
+                            class="text-base
+                                   font-semibold
+                                   text-slate-900
+                                   mt-1"
+                        >
+                            {{ course.name }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Actions -->
+            <form
+                method="POST"
+                class="flex flex-col
+                       sm:flex-row
+                       gap-3
+                       mt-8"
+            >
+
+                {% csrf_token %}
+
+                <a
+                    href="{% url 'lecturer_detail' lecturer.id %}"
+                    class="inline-flex
+                           items-center
+                           justify-center
+                           px-5 py-3
+                           rounded-xl
+                           bg-slate-100
+                           hover:bg-slate-200
+                           text-slate-700
+                           text-sm
+                           font-semibold
+                           transition"
+                >
+                    Cancel
+                </a>
+
+
+                <button
+                    type="submit"
+                    class="inline-flex
+                           items-center
+                           justify-center
+                           gap-2
+                           px-5 py-3
+                           rounded-xl
+                           bg-red-600
+                           hover:bg-red-700
+                           text-white
+                           text-sm
+                           font-semibold
+                           transition"
+                >
+
+                    <img
+                        src="{% static 'icons/x-mark.svg' %}"
+                        alt=""
+                        class="w-4 h-4"
+                    >
+
+                    Yes, Unassign
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

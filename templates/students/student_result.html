@@ -1,0 +1,434 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Course Result | Edumonitor{% endblock %}
+{% block page_title %}Course Result{% endblock %}
+
+{% block content %}
+
+<div class="max-w-3xl mx-auto space-y-6">
+
+    <!-- Course Header -->
+    <div
+        class="bg-green-700
+               rounded-2xl
+               p-6 sm:p-8
+               text-white
+               shadow-sm"
+    >
+
+        <div class="flex items-start justify-between gap-4">
+
+            <div>
+
+                <p class="text-green-200 text-sm font-semibold">
+                    Course Result
+                </p>
+
+                <p class="text-green-100 text-sm font-bold mt-3">
+                    {{ course.course_code }}
+                </p>
+
+                <h1 class="text-2xl sm:text-3xl font-bold mt-1">
+                    {{ course.name }}
+                </h1>
+
+            </div>
+
+            <div
+                class="w-12 h-12
+                       rounded-xl
+                       bg-green-600
+                       flex items-center
+                       justify-center
+                       shrink-0"
+            >
+                <img
+                    src="{% static 'icons/courses_white.svg' %}"
+                    alt=""
+                    class="w-6 h-6"
+                >
+            </div>
+
+        </div>
+
+
+        <!-- Course Information -->
+        <div
+            class="flex flex-wrap
+                   gap-2
+                   mt-6"
+        >
+
+            <span
+                class="bg-white/10
+                       border border-white/20
+                       text-white
+                       px-3 py-1.5
+                       rounded-full
+                       text-xs
+                       font-semibold"
+            >
+                Level {{ course.level }}
+            </span>
+
+            <span
+                class="bg-white/10
+                       border border-white/20
+                       text-white
+                       px-3 py-1.5
+                       rounded-full
+                       text-xs
+                       font-semibold"
+            >
+                Semester {{ course.semester }}
+            </span>
+
+            <span
+                class="bg-white/10
+                       border border-white/20
+                       text-white
+                       px-3 py-1.5
+                       rounded-full
+                       text-xs
+                       font-semibold"
+            >
+                {{ course.credit_hours }}
+                Credit
+                {% if course.credit_hours != 1 %}
+                    Hours
+                {% else %}
+                    Hour
+                {% endif %}
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- Result Card -->
+    <div
+        class="bg-white
+               border border-slate-200
+               rounded-2xl
+               shadow-sm
+               overflow-hidden"
+    >
+
+        <div
+            class="px-6 py-5
+                   border-b border-slate-200"
+        >
+
+            <div class="flex items-center gap-3">
+
+                <div
+                    class="w-10 h-10
+                           rounded-lg
+                           bg-green-100
+                           flex items-center
+                           justify-center"
+                >
+                    <img
+                        src="{% static 'icons/result.svg' %}"
+                        alt=""
+                        class="w-5 h-5"
+                    >
+                </div>
+
+                <div>
+
+                    <h2 class="text-lg font-semibold text-slate-900">
+                        Assessment Result
+                    </h2>
+
+                    <p class="text-sm text-slate-500 mt-1">
+                        Your assessment scores for this course.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="p-6 sm:p-8">
+
+            {% if result %}
+
+                <!-- Assessment Scores -->
+                <div
+                    class="grid grid-cols-1
+                           sm:grid-cols-2
+                           gap-4"
+                >
+
+                    <!-- Quiz -->
+                   
+                    {% if result.quiz_1 != None and result.quiz_2 != None %}
+
+                        <!-- Quiz 1 -->
+                        <div class="border border-slate-200 rounded-xl p-5">
+                            <div class="flex items-center justify-between">
+                                <p class="text-sm text-slate-500">Quiz 1</p>
+                                <span class="bg-green-100 text-green-700 px-2.5 py-1 rounded-full text-xs font-semibold">
+                                    /10
+                                </span>
+                            </div>
+                            <p class="text-2xl font-bold text-slate-900 mt-3">
+                                {{ result.quiz_1 }}
+                            </p>
+                        </div>
+
+                        <!-- Quiz 2 -->
+                        <div class="border border-slate-200 rounded-xl p-5">
+                            <div class="flex items-center justify-between">
+                                <p class="text-sm text-slate-500">Quiz 2</p>
+                                <span class="bg-green-100 text-green-700 px-2.5 py-1 rounded-full text-xs font-semibold">
+                                    /10
+                                </span>
+                            </div>
+                            <p class="text-2xl font-bold text-slate-900 mt-3">
+                                {{ result.quiz_2 }}
+                            </p>
+                        </div>
+
+                    {% else %}
+
+                        <!-- Single Quiz -->
+                        <div class="border border-slate-200 rounded-xl p-5">
+                            <div class="flex items-center justify-between">
+                                <p class="text-sm text-slate-500">Quiz</p>
+                                <span class="bg-green-100 text-green-700 px-2.5 py-1 rounded-full text-xs font-semibold">
+                                    /{{ result.quiz_max }}
+                                </span>
+                            </div>
+                            <p class="text-2xl font-bold text-slate-900 mt-3">
+                                {{ result.quiz }}
+                            </p>
+                        </div>
+
+                    {% endif %}
+
+
+
+                    <!-- Assignment -->
+                    <div
+                        class="border border-slate-200
+                               rounded-xl
+                               p-5"
+                    >
+
+                        <div class="flex items-center justify-between">
+
+                            <p class="text-sm text-slate-500">
+                                Assignment
+                            </p>
+
+                            <span
+                                class="bg-green-100
+                                       text-green-700
+                                       px-2.5 py-1
+                                       rounded-full
+                                       text-xs
+                                       font-semibold"
+                            >
+                                /10
+                            </span>
+
+                        </div>
+
+                        <p class="text-2xl font-bold text-slate-900 mt-3">
+                            {{ result.assignment }}
+                        </p>
+
+                    </div>
+
+
+                    <!-- Attendance -->
+                    <div
+                        class="border border-slate-200
+                               rounded-xl
+                               p-5"
+                    >
+
+                        <div class="flex items-center justify-between">
+
+                            <p class="text-sm text-slate-500">
+                                Attendance
+                            </p>
+
+                            <span
+                                class="bg-green-100
+                                       text-green-700
+                                       px-2.5 py-1
+                                       rounded-full
+                                       text-xs
+                                       font-semibold"
+                            >
+                                /10
+                            </span>
+
+                        </div>
+
+                        <p class="text-2xl font-bold text-slate-900 mt-3">
+                            {{ result.attendance }}
+                        </p>
+
+                    </div>
+
+
+                    <!-- Group Work -->
+                    {%if result.group_work != None%}
+                    <div
+                        class="border border-slate-200
+                               rounded-xl
+                               p-5">
+
+                        <div class="flex items-center justify-between">
+
+                            <p class="text-sm text-slate-500">
+                                Group Work
+                            </p>
+
+                            <span
+                                class="bg-green-100
+                                       text-green-700
+                                       px-2.5 py-1
+                                       rounded-full
+                                       text-xs
+                                       font-semibold"
+                            >
+                                /10
+                            </span>
+
+                        </div>
+
+                        <p class="text-2xl font-bold text-slate-900 mt-3">
+                            {{ result.group_work }}
+                        </p>
+
+                    </div>
+
+                    {%endif%}
+
+                </div>
+
+
+                <!-- Total -->
+                <div
+                    class="mt-6
+                           bg-green-50
+                           border border-green-200
+                           rounded-xl
+                           p-5"
+                >
+
+                    <div
+                        class="flex items-center
+                               justify-between
+                               gap-4"
+                    >
+
+                        <div>
+
+                            <p class="text-sm text-green-700 font-medium">
+                                Total Assessment
+                            </p>
+
+                            <p class="text-xs text-slate-500 mt-1">
+                                Maximum score: 40
+                            </p>
+
+                        </div>
+
+                        <p
+                            class="text-3xl
+                                   font-bold
+                                   text-green-700"
+                        >
+                            {{ result.total }}/40
+                        </p>
+
+                    </div>
+
+                </div>
+
+            {% else %}
+
+                <!-- No Result -->
+                <div class="text-center py-8">
+
+                    <div
+                        class="mx-auto
+                               w-14 h-14
+                               rounded-full
+                               bg-green-100
+                               flex items-center
+                               justify-center"
+                    >
+                        <img
+                            src="{% static 'icons/result.svg' %}"
+                            alt=""
+                            class="w-7 h-7"
+                        >
+                    </div>
+
+                    <h3
+                        class="mt-4
+                               text-lg
+                               font-semibold
+                               text-slate-900"
+                    >
+                        No result available
+                    </h3>
+
+                    <p
+                        class="mt-1
+                               text-sm
+                               text-slate-500"
+                    >
+                        No result has been recorded for this course yet.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- Back -->
+    <div>
+
+        <a
+            href="{% url 'student_dashboard' %}"
+            class="inline-flex
+                   items-center
+                   gap-2
+                   text-sm
+                   font-semibold
+                   text-green-700
+                   hover:text-green-900
+                   transition"
+        >
+
+            <img
+                src="{% static 'icons/arrow_left.svg' %}"
+                alt=""
+                class="w-4 h-4"
+            >
+
+            Back to Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
